@@ -15,6 +15,7 @@ export const site = {
   statusPills: ["Shipping Products", "TypeScript", "Bun", "RAG"],
   cta: {
     viewProjects: "View Projects",
+    tryBenches: "Try the benches",
     readCaseStudy: "Case study",
     backToProjects: "All projects",
   },
@@ -29,7 +30,7 @@ export const site = {
     { id: "experience", label: "Experience", inNav: true },
     { id: "projects", label: "Projects", inNav: true },
     { id: "skills", label: "Skills", inNav: true },
-    { id: "playground", label: "Playground", inNav: false },
+    { id: "playground", label: "Playground", inNav: true },
     { id: "contact", label: "Contact", inNav: true },
   ],
   chrome: {

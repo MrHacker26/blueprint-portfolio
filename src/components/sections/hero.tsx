@@ -1,6 +1,6 @@
 import { BlueprintCard } from "@/components/animations/blueprint-card";
 import { HeroField } from "@/components/animations/hero-field";
-import { FrameCta } from "@/components/ui/frame-cta";
+import { FrameCta, FrameCtaQuiet } from "@/components/ui/frame-cta";
 import { sectionHref, site } from "@/lib/site";
 
 export function Hero() {
@@ -25,6 +25,9 @@ export function Hero() {
             <FrameCta href={sectionHref("projects")}>
               {site.cta.viewProjects}
             </FrameCta>
+            <FrameCtaQuiet href={sectionHref("playground")}>
+              {site.cta.tryBenches}
+            </FrameCtaQuiet>
           </div>
           <ul
             aria-label={site.a11y.liveStatus}

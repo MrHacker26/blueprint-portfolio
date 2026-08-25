@@ -217,9 +217,9 @@ If `prefers-reduced-motion: reduce`: no looping path animations, no parallax, in
 /lab                       Hidden (not in nav, noindex)
 ```
 
-Nav items (visible): Experience · Projects · Skills · Contact
+Nav items (visible): Experience · Projects · Skills · Playground · Contact
 
-Playground lives on the homepage but stays out of the primary nav. Discoverable by scroll and via the command palette.
+Playground is on the homepage, in the primary nav, and linked from the hero as a quiet CTA.
 
 ---
 

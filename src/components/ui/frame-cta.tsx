@@ -29,6 +29,19 @@ export function FrameCta({
   );
 }
 
+export function FrameCtaQuiet({
+  className,
+  children,
+  ...props
+}: ComponentProps<"a">) {
+  return (
+    <a className={cn(frameCtaClass, frameCtaQuietClass, className)} {...props}>
+      <FrameMarks />
+      {children}
+    </a>
+  );
+}
+
 export function FrameButton({
   className,
   children,

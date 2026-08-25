@@ -74,7 +74,7 @@ export function FloatingNav() {
           </a>
         </NavFrame>
 
-        <NavFrame className="pointer-events-auto hidden items-center gap-1 px-1.5 py-1.5 md:flex">
+        <NavFrame className="pointer-events-auto hidden items-center gap-1 px-1.5 py-1.5 lg:flex">
           <nav aria-label={site.a11y.primaryNav} className="flex items-center">
             {navItems.map((item, index) => (
               <NavLink
@@ -95,7 +95,7 @@ export function FloatingNav() {
           <CommandTrigger />
         </NavFrame>
 
-        <NavFrame className="pointer-events-auto flex items-center gap-0.5 px-1 py-1 md:hidden">
+        <NavFrame className="pointer-events-auto flex items-center gap-0.5 px-1 py-1 lg:hidden">
           <CommandTrigger />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
