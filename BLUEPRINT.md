@@ -93,8 +93,12 @@ src/
     projects.ts              # MDX loader only: not a second source of copy
   types/
 public/
-  og.png                     # generated in SEO phase
-  images/projects/           # placeholders until real shots exist
+  og.png
+  projects/
+    rumblex/                 # hero + gallery captures
+    refridz/
+    bvm/
+    government-dashboard/
 ```
 
 Homepage is one long page with section ids. Project case studies are separate routes.

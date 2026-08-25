@@ -129,12 +129,37 @@ export function Architecture({
   );
 }
 
+export function Capture({
+  src,
+  alt,
+  portrait = false,
+}: {
+  src: string;
+  alt: string;
+  portrait?: boolean;
+}) {
+  return (
+    <CaptureFrame
+      src={src}
+      alt={alt}
+      sizes={
+        portrait
+          ? "(min-width: 768px) 18rem, 90vw"
+          : "(min-width: 768px) 24rem, 100vw"
+      }
+      className={portrait ? "aspect-[9/19.5] w-full" : "aspect-video w-full"}
+    />
+  );
+}
+
 export function Gallery({
   count = 3,
   locked = false,
+  children,
 }: {
   count?: number;
   locked?: boolean;
+  children?: ReactNode;
 }) {
   if (locked) {
     return (
@@ -151,16 +176,24 @@ export function Gallery({
   }
 
   const frames = Array.from({ length: count }, (_, index) => index);
+  const hasCaptures = Boolean(children);
 
   return (
     <section className="mt-12">
       <p className="font-mono text-[10px] tracking-[0.18em] text-text-faint uppercase">
         {site.projects.galleryLabel}
       </p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {frames.map((frame) => (
-          <CaptureFrame key={frame} className="aspect-video w-full" />
-        ))}
+      <div
+        className={cn(
+          "mt-4 grid gap-4",
+          hasCaptures ? "sm:grid-cols-3" : "sm:grid-cols-2",
+        )}
+      >
+        {hasCaptures
+          ? children
+          : frames.map((frame) => (
+              <CaptureFrame key={frame} className="aspect-video w-full" />
+            ))}
       </div>
     </section>
   );
@@ -177,5 +210,6 @@ export const mdxComponents = {
   code: InlineCode,
   Callout,
   Architecture,
+  Capture,
   Gallery,
 };
