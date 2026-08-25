@@ -67,6 +67,7 @@ function toFrontmatter(
     heroImage: typeof data.heroImage === "string" ? data.heroImage : undefined,
     heroAlt: typeof data.heroAlt === "string" ? data.heroAlt : undefined,
     links: toLinks(data.links, slug),
+    order: typeof data.order === "number" ? data.order : undefined,
   };
 }
 
@@ -95,9 +96,14 @@ export function getProjects(): ProjectFrontmatter[] {
       const { data } = matter(source);
       return toFrontmatter(data as Record<string, unknown>, slug);
     })
-    .sort(
-      (a, b) => b.year.localeCompare(a.year) || a.slug.localeCompare(b.slug),
-    );
+    .sort((a, b) => {
+      const aOrder = a.order ?? 0;
+      const bOrder = b.order ?? 0;
+      if (aOrder !== bOrder) {
+        return aOrder - bOrder;
+      }
+      return b.year.localeCompare(a.year) || a.slug.localeCompare(b.slug);
+    });
 }
 
 export function getProjectMeta(slug: string) {

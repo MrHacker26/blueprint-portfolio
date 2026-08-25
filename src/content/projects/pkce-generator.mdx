@@ -1,0 +1,68 @@
+---
+slug: pkce-generator
+title: PKCE Generator
+tagline: OAuth 2.0 code verifier and challenge, in the browser.
+year: "2026"
+status: shipped
+order: 99
+role: Engineer
+stack:
+  - TypeScript
+  - React
+  - Web Crypto
+  - Vite
+heroImage: /projects/pkce-generator/hero.png
+heroAlt: PKCE Generator. RFC 7636 verifier length and a generate action.
+links:
+  - label: Site
+    href: https://pkce-generator.vercel.app/
+  - label: GitHub
+    href: https://github.com/MrHacker26/pkce-generator
+---
+
+## Overview
+
+A small browser tool that mints a PKCE pair for OAuth 2.0 public clients. The verifier stays on this machine. The challenge is what you send on the authorize request.
+
+It exists because copying a pair from a gist, or rolling `Math.random`, is how SPAs leak the wrong secret into the wrong step.
+
+## Problem
+
+Mobile apps and SPAs cannot hold a client secret. RFC 7636 is the substitute: a high-entropy verifier, a SHA-256 challenge, S256 on the wire.
+
+The generator has to stay inside the RFC window (43 to 128 characters), use a CSPRNG, and never invent a challenge from the verifier with a toy hash.
+
+## Architecture
+
+<Architecture steps="Entropy | Verifier | SHA-256 | Base64url | Clipboard" />
+
+`crypto.getRandomValues` fills the verifier. SHA-256 runs in Web Crypto. The digest is base64url-encoded, without padding, and that string is the challenge.
+
+Nothing is posted to a server. If the clipboard write fails, the values stay on screen. The pair is still usable.
+
+## Failure modes
+
+- Length outside 43 to 128 → do not generate. The RFC is the product.
+- Web Crypto missing → refuse. A fallback PRNG would look fine and be wrong.
+- Clipboard denied → keep the pair visible. Copy is convenience, not the source of truth.
+
+## Tech stack
+
+- React 19 and TypeScript, Vite, Bun
+- Web Crypto for randomness and SHA-256
+- Base64url encoding with the padding stripped
+- Client-only. No backend, no stored pairs
+
+## Tradeoffs
+
+A hosted API could log the pair. That would be convenient and a security bug.
+
+Doing it all in the tab means the tool dies if Web Crypto is absent. That is the correct failure.
+
+## Lessons
+
+Auth helpers fail when they get the encoding slightly wrong. Padding, charset, and which value travels on which request are the whole design. The button is the easy part.
+
+<Callout>
+  Live at [pkce-generator.vercel.app](https://pkce-generator.vercel.app/). Source: [GitHub](https://github.com/MrHacker26/pkce-generator).
+</Callout>

@@ -124,4 +124,5 @@ export type ProjectFrontmatter = {
   heroImage?: string;
   heroAlt?: string;
   links?: ProjectLink[];
+  order?: number;
 };
