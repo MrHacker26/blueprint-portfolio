@@ -155,13 +155,19 @@ function CapturePreview({
   const item = index === null ? null : items[index];
   const count = items.length;
   const canStep = count > 1;
+  const canPrev = index !== null && index > 0;
+  const canNext = index !== null && index < count - 1;
 
   const step = useCallback(
     (delta: number) => {
-      if (index === null || count === 0) {
+      if (index === null) {
         return;
       }
-      onIndexChange((index + delta + count) % count);
+      const next = index + delta;
+      if (next < 0 || next >= count) {
+        return;
+      }
+      onIndexChange(next);
     },
     [count, index, onIndexChange],
   );
@@ -221,7 +227,8 @@ function CapturePreview({
             <>
               <button
                 type="button"
-                className="border-line bg-bg/80 text-foreground hover:border-signal/45 focus-visible:ring-signal/50 absolute top-1/2 left-3 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-[2px] border focus-visible:ring-3 focus-visible:outline-none"
+                disabled={!canPrev}
+                className="border-line bg-bg/80 text-foreground hover:border-signal/45 focus-visible:ring-signal/50 absolute top-1/2 left-3 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-[2px] border focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-30"
                 onClick={() => step(-1)}
                 aria-label={site.a11y.previousCapture}
               >
@@ -229,7 +236,8 @@ function CapturePreview({
               </button>
               <button
                 type="button"
-                className="border-line bg-bg/80 text-foreground hover:border-signal/45 focus-visible:ring-signal/50 absolute top-1/2 right-3 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-[2px] border focus-visible:ring-3 focus-visible:outline-none"
+                disabled={!canNext}
+                className="border-line bg-bg/80 text-foreground hover:border-signal/45 focus-visible:ring-signal/50 absolute top-1/2 right-3 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-[2px] border focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-30"
                 onClick={() => step(1)}
                 aria-label={site.a11y.nextCapture}
               >
