@@ -70,6 +70,11 @@ export const site = {
     copyEmail: "Copy email",
     commandPalette: "Command palette",
     openCommand: "Open command palette",
+    openCapture: "View capture",
+    previousCapture: "Previous capture",
+    nextCapture: "Next capture",
+    closeCapture: "Close preview",
+    capturePreview: "Capture preview",
   },
   projectStatus: {
     shipped: "Shipped",

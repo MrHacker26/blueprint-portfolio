@@ -4,6 +4,7 @@ import {
   FlowDiagram,
   parseFlowSteps,
 } from "@/components/projects/flow-diagram";
+import { Capture, GalleryView } from "@/components/projects/gallery-view";
 import { FrameMarks } from "@/components/ui/frame-marks";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
@@ -129,36 +130,6 @@ export function Architecture({
   );
 }
 
-export function Capture({
-  src,
-  alt,
-  width,
-  height,
-}: {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-}) {
-  const landscape = width != null && height != null && width > height;
-
-  return (
-    <CaptureFrame
-      src={src}
-      alt={alt}
-      fit="contain"
-      width={width}
-      height={height}
-      sizes={
-        landscape
-          ? "(min-width: 768px) 48rem, 90vw"
-          : "(min-width: 768px) 24rem, 90vw"
-      }
-      className="w-full"
-    />
-  );
-}
-
 export function Gallery({
   count = 3,
   locked = false,
@@ -192,15 +163,17 @@ export function Gallery({
       <p className="font-mono text-[10px] tracking-[0.18em] text-text-faint uppercase">
         {site.projects.galleryLabel}
       </p>
-      <div
-        className={cn("mt-4 grid gap-4", wide ? undefined : "sm:grid-cols-2")}
-      >
-        {captureCount > 0
-          ? children
-          : frames.map((frame) => (
-              <CaptureFrame key={frame} className="aspect-video w-full" />
-            ))}
-      </div>
+      {captureCount > 0 ? (
+        <GalleryView wide={wide}>{children}</GalleryView>
+      ) : (
+        <div
+          className={cn("mt-4 grid gap-4", wide ? undefined : "sm:grid-cols-2")}
+        >
+          {frames.map((frame) => (
+            <CaptureFrame key={frame} className="aspect-video w-full" />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
