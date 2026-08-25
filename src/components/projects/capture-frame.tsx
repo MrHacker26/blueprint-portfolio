@@ -11,6 +11,9 @@ type CaptureFrameProps = {
   src?: string;
   alt?: string;
   sizes?: string;
+  fit?: "cover" | "contain";
+  width?: number;
+  height?: number;
 };
 
 function FrameTicks() {
@@ -43,15 +46,20 @@ export function CaptureFrame({
   src,
   alt,
   sizes = "100vw",
+  fit = "cover",
+  width = 473,
+  height = 1024,
 }: CaptureFrameProps) {
   const label =
     caption ??
     (locked ? site.projects.privateCapture : site.projects.capturePending);
+  const poster = Boolean(src) && fit === "contain";
 
   return (
     <figure
       className={cn(
-        "border-line bg-bg-elevated/40 relative flex items-center justify-center overflow-hidden rounded-[2px] border",
+        "border-line bg-bg-elevated/40 relative overflow-hidden rounded-[2px] border",
+        poster ? "block" : "flex items-center justify-center",
         locked && !src ? "border-dashed" : undefined,
         className,
       )}
@@ -59,13 +67,24 @@ export function CaptureFrame({
       <FrameTicks />
       {src ? (
         <>
-          <Image
-            src={src}
-            alt={alt ?? site.a11y.projectHero}
-            fill
-            sizes={sizes}
-            className="object-cover"
-          />
+          {poster ? (
+            <Image
+              src={src}
+              alt={alt ?? site.a11y.projectHero}
+              width={width}
+              height={height}
+              sizes={sizes}
+              className="h-auto w-full"
+            />
+          ) : (
+            <Image
+              src={src}
+              alt={alt ?? site.a11y.projectHero}
+              fill
+              sizes={sizes}
+              className="object-cover"
+            />
+          )}
           {caption ? (
             <figcaption className="absolute bottom-3 left-3 z-10 bg-bg/80 px-2 py-1 font-mono text-[10px] tracking-[0.16em] text-text-faint uppercase">
               {caption}

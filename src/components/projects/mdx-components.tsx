@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import { Children, type ComponentProps, type ReactNode } from "react";
 import { CaptureFrame } from "@/components/projects/capture-frame";
 import {
   FlowDiagram,
@@ -129,25 +129,14 @@ export function Architecture({
   );
 }
 
-export function Capture({
-  src,
-  alt,
-  portrait = false,
-}: {
-  src: string;
-  alt: string;
-  portrait?: boolean;
-}) {
+export function Capture({ src, alt }: { src: string; alt: string }) {
   return (
     <CaptureFrame
       src={src}
       alt={alt}
-      sizes={
-        portrait
-          ? "(min-width: 768px) 18rem, 90vw"
-          : "(min-width: 768px) 24rem, 100vw"
-      }
-      className={portrait ? "aspect-[9/19.5] w-full" : "aspect-video w-full"}
+      fit="contain"
+      sizes="(min-width: 768px) 24rem, 90vw"
+      className="w-full"
     />
   );
 }
@@ -176,20 +165,15 @@ export function Gallery({
   }
 
   const frames = Array.from({ length: count }, (_, index) => index);
-  const hasCaptures = Boolean(children);
+  const captureCount = Children.count(children);
 
   return (
     <section className="mt-12">
       <p className="font-mono text-[10px] tracking-[0.18em] text-text-faint uppercase">
         {site.projects.galleryLabel}
       </p>
-      <div
-        className={cn(
-          "mt-4 grid gap-4",
-          hasCaptures ? "sm:grid-cols-3" : "sm:grid-cols-2",
-        )}
-      >
-        {hasCaptures
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {captureCount > 0
           ? children
           : frames.map((frame) => (
               <CaptureFrame key={frame} className="aspect-video w-full" />
