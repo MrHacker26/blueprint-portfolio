@@ -6,7 +6,7 @@ export const site = {
     "Building TypeScript systems, RAG pipelines, and production platforms under real constraints.",
   about:
     "I design and ship full-stack TypeScript products: CLIs, public-sector platforms, React Native clients, and AI surfaces that fail closed. This site is a working notebook of architecture, tradeoffs, and craft. Not a template.",
-  url: null as string | null,
+  url: "https://blueprint-portfolio-alpha.vercel.app" as string | null,
   email: "tjocz26@gmail.com",
   socials: {
     github: "https://github.com/MrHacker26",

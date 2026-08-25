@@ -583,7 +583,7 @@ Content from `src/content/experience.ts` and `src/content/skills.ts`. About copy
 - [x] Keyboard pass: nav, drawers, disclosures, palette, playground
 - [x] Bundle check: drop unused client islands; dynamic import palette
 - [x] Lighthouse 95+ on homepage and one case study (local production build)
-- [ ] When a real domain exists: set `site.url` only
+- [x] When a real domain exists: set `site.url` only
 - [x] Delete leftover `public/next.svg` starter assets if unused
 
 **Done when:** the Final Polish Checklist below is all checked.
@@ -654,5 +654,5 @@ Answered 18 Aug 2026. Do not re-ask.
 2. **Resume**: no download button. The site, GitHub, and LinkedIn are the surface.
 3. **Experience**: Prodios Labs, 2023–Present. Work copy stays generic public-sector. No confidential client or department names, no exact internal metrics.
 4. **Projects**: RumbleX, BVM, Refridz, Government Dashboard. No extras unless asked.
-5. **Domain**: `site.url = null` until a real canonical exists. No fake OG/canonical domain.
+5. **Domain**: `site.url` is `https://blueprint-portfolio-alpha.vercel.app` until a custom canonical exists. No fake OG/canonical domain.
 6. **Architecture**: content-first. Identity/SEO in `site.ts`. Experience/skills/history in `content/`. Case studies in MDX. Components consume data; they do not store it.
