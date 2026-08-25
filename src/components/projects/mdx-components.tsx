@@ -129,13 +129,31 @@ export function Architecture({
   );
 }
 
-export function Capture({ src, alt }: { src: string; alt: string }) {
+export function Capture({
+  src,
+  alt,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}) {
+  const landscape = width != null && height != null && width > height;
+
   return (
     <CaptureFrame
       src={src}
       alt={alt}
       fit="contain"
-      sizes="(min-width: 768px) 24rem, 90vw"
+      width={width}
+      height={height}
+      sizes={
+        landscape
+          ? "(min-width: 768px) 48rem, 90vw"
+          : "(min-width: 768px) 24rem, 90vw"
+      }
       className="w-full"
     />
   );
@@ -144,10 +162,12 @@ export function Capture({ src, alt }: { src: string; alt: string }) {
 export function Gallery({
   count = 3,
   locked = false,
+  wide = false,
   children,
 }: {
   count?: number;
   locked?: boolean;
+  wide?: boolean;
   children?: ReactNode;
 }) {
   if (locked) {
@@ -172,7 +192,9 @@ export function Gallery({
       <p className="font-mono text-[10px] tracking-[0.18em] text-text-faint uppercase">
         {site.projects.galleryLabel}
       </p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div
+        className={cn("mt-4 grid gap-4", wide ? undefined : "sm:grid-cols-2")}
+      >
         {captureCount > 0
           ? children
           : frames.map((frame) => (
