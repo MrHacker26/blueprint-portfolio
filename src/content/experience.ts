@@ -17,6 +17,7 @@ export const experience: Experience[] = [
     summary:
       "One chapter since 2023: public-sector platforms under tight constraints. Compose existing systems, keep data where it already lives, and ship AI only where it can fail closed.",
     notes: [
+      "The work was composition, not a new system of record. What shipped was the window, the permission boundary, and the fail-closed path. Source systems stayed the owners of the data.",
       "Unified operational windows across several platforms behind identity, not a copied warehouse.",
       "Citizen-facing services at daily production load. Query and index work in Postgres and document stores.",
       "Config-driven forms so a new service did not mean a new frontend.",
