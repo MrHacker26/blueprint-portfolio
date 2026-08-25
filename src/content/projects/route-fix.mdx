@@ -1,0 +1,95 @@
+---
+slug: route-fix
+title: RouteFix
+tagline: Why developer services feel slow when bandwidth looks fine.
+year: "2026"
+status: shipped
+order: 98
+role: Engineer
+stack:
+  - Flutter
+  - Dart
+  - Desktop
+  - DNS
+heroImage: /projects/route-fix/hero.png
+heroAlt: RouteFix dashboard. Network routing diagnostics on macOS, Windows, and Linux.
+links:
+  - label: GitHub
+    href: https://github.com/MrHacker26/route-fix
+  - label: Releases
+    href: https://github.com/MrHacker26/route-fix/releases
+---
+
+## Overview
+
+RouteFix is a local desktop app for network *routing* diagnostics. It is not a speed test.
+
+GitHub, PyPI, and APIs can feel broken while a bandwidth meter still looks healthy. The usual answer is to guess DNS, IPv6, or "the ISP." This app probes those paths and only recommends a fix when the evidence is strong.
+
+## Problem
+
+A speed test measures throughput to a CDN. It does not tell you why `git clone` hangs, why PyPI times out, or why IPv6 is preferred and then dead.
+
+Developers need the boring checks in one pass: DNS, IPv4, IPv6, HTTPS, then the endpoints they actually use. The product has to refuse a confident lie when the probes disagree.
+
+## Architecture
+
+<Architecture steps="Probe | Evidence | Score | Recommend | Apply" />
+
+Public endpoints are probed over DNS, TCP, and HTTPS. Each result is stored as evidence, not a slogan. Health scoring lists issues with the samples that support them.
+
+Recommendations stay gated. Prefer IPv4, flush DNS, and a Cloudflare DNS preset are offered only when confidence is high. Applying those changes is optional and asks for an admin password when the OS requires it.
+
+The app runs on the machine. There is no telemetry. Traffic goes to the endpoints you diagnose, plus OS commands if you apply a fix.
+
+## Failure modes
+
+- Generic timeout or mixed probes → Unknown. Do not invent a DNS or IPv6 story from a single miss.
+- Weak or conflicting evidence → Insufficient evidence. No Auto Fix.
+- Admin prompt cancelled → diagnosis stays. Apply is a privilege, not the scan.
+- Endpoint down vs local routing → keep those apart. A GitHub outage is not a local DNS bug.
+
+## Tech stack
+
+- Flutter desktop on macOS, Windows, and Linux
+- Dart 3.12+, Material 3, dark UI
+- Probe services for DNS, IPv4/IPv6, HTTPS, GitHub, PyPI, and Cloudflare
+- Evidence-gated diagnosis. Prefer Unknown over a wrong fix
+- Auto Fix: Prefer IPv4, flush DNS, Cloudflare DNS, restore defaults
+
+## Tradeoffs
+
+A speed test would ship faster and answer the wrong question.
+
+Applying DNS and IPv6 preference on the host is the useful half of the product. It also requires admin. Scan without privilege had to remain the default path.
+
+Flutter desktop is one codebase across three OSes. The cost is every OS command living behind a platform boundary, not a pretend-universal API.
+
+## Lessons
+
+Diagnosis tools fail when they fill in the blanks. Cite the probe or say you do not know. The button that changes the machine is the last step, not the first.
+
+<Callout>
+  Source and binaries: [GitHub](https://github.com/MrHacker26/route-fix). Installers on [Releases](https://github.com/MrHacker26/route-fix/releases).
+</Callout>
+
+<Gallery wide={true}>
+  <Capture
+    src="/projects/route-fix/scanning.png"
+    alt="RouteFix scan in progress. DNS, IPv4, IPv6, and HTTPS probes running."
+    width={3164}
+    height={2070}
+  />
+  <Capture
+    src="/projects/route-fix/result.png"
+    alt="RouteFix diagnostics result. Issues listed with evidence, not guessed metrics."
+    width={3164}
+    height={2070}
+  />
+  <Capture
+    src="/projects/route-fix/auto-fix.png"
+    alt="RouteFix Auto Fix. Prefer IPv4, flush DNS, and Cloudflare DNS when confidence is high."
+    width={3164}
+    height={2070}
+  />
+</Gallery>

@@ -85,7 +85,7 @@ src/
     experience.ts            # stacked cards data
     skills.ts                # capability board data
     history.ts               # git-history section data
-    projects/                # rumblex.mdx, refridz.mdx, government-dashboard.mdx, bvm.mdx, pkce-generator.mdx
+    projects/                # rumblex.mdx, route-fix.mdx, refridz.mdx, government-dashboard.mdx, bvm.mdx, pkce-generator.mdx
   hooks/
   lib/
     cn.ts
@@ -100,6 +100,7 @@ public/
     bvm/
     government-dashboard/
     pkce-generator/
+    route-fix/
 ```
 
 Homepage is one long page with section ids. Project case studies are separate routes.
@@ -216,6 +217,7 @@ If `prefers-reduced-motion: reduce`: no looping path animations, no parallax, in
 /projects/government-dashboard
 /projects/bvm
 /projects/pkce-generator
+/projects/route-fix
 /lab                       Hidden (not in nav, noindex)
 ```
 
@@ -273,7 +275,8 @@ Source: `src/content/projects/*.mdx` (frontmatter + body). v1 listing:
 | `bvm` | BVM | Bun version manager | CLI architecture, checksum, TTY vs CI, npm `bunvm`. Links in frontmatter. |
 | `refridz` | Refridz | Food expiry tracker | OCR pipeline, AI fallback, offline storage, reminder system, engineering decisions |
 | `government-dashboard` | Government Dashboard | Public-sector systems at scale | Problem, constraints, architecture, integrations, scale. **No confidential code, datasets, or screenshots of real PII.** |
-| `pkce-generator` | PKCE Generator | OAuth 2.0 code verifier and challenge, in the browser | Entropy, RFC 7636 length, SHA-256, base64url, clipboard. Links in frontmatter. |
+| `route-fix` | RouteFix | Why developer services feel slow when bandwidth looks fine | Probe, evidence-gated recs, Unknown over a wrong fix, Auto Fix (admin). GitHub + Releases. `order: 98`. |
+| `pkce-generator` | PKCE Generator | OAuth 2.0 code verifier and challenge, in the browser | Entropy, RFC 7636 length, SHA-256, base64url, clipboard. Links in frontmatter. `order: 99`. |
 
 ### Skills (capability board: not logos)
 
@@ -657,6 +660,6 @@ Answered 18 Aug 2026. Do not re-ask.
 1. **Socials**: GitHub, LinkedIn, email stay `null` placeholders. Location is Dehradun, Uttarakhand, India.
 2. **Resume**: no download button. The site, GitHub, and LinkedIn are the surface.
 3. **Experience**: Prodios Labs, 2023–Present. Work copy stays generic public-sector. No confidential client or department names, no exact internal metrics.
-4. **Projects**: RumbleX, BVM, Refridz, Government Dashboard, PKCE Generator. No extras unless asked.
+4. **Projects**: RumbleX, BVM, Refridz, Government Dashboard, RouteFix, PKCE Generator. No extras unless asked. RouteFix (`order: 98`) and PKCE (`order: 99`) stay at the end.
 5. **Domain**: `site.url` is `https://blueprint-portfolio-alpha.vercel.app` until a custom canonical exists. No fake OG/canonical domain.
 6. **Architecture**: content-first. Identity/SEO in `site.ts`. Experience/skills/history in `content/`. Case studies in MDX. Components consume data; they do not store it.
