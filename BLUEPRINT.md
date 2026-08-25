@@ -79,7 +79,7 @@ src/
     layout/                  # nav, footer, providers, progress
     sections/                # hero, about, experience, …
     projects/                # cards, architecture diagrams
-    ui/                      # shadcn + local primitives
+    ui/                      # shadcn + local primitives, blueprint-loader
     animations/              # blueprint grid, nodes, paths
   content/
     experience.ts            # stacked cards data

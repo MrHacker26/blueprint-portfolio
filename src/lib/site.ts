@@ -76,6 +76,7 @@ export const site = {
     nextCapture: "Next capture",
     closeCapture: "Close preview",
     capturePreview: "Capture preview",
+    loadingCapture: "Loading capture",
   },
   projectStatus: {
     shipped: "Shipped",

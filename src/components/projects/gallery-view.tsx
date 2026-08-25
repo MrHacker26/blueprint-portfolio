@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import { CaptureFrame } from "@/components/projects/capture-frame";
+import { BlueprintLoader } from "@/components/ui/blueprint-loader";
 import {
   Dialog,
   DialogClose,
@@ -215,16 +216,7 @@ function CapturePreview({
           </DialogClose>
         </div>
         <div className="relative flex items-center justify-center px-12 py-5 sm:px-16">
-          {item ? (
-            <Image
-              src={item.src}
-              alt={item.alt}
-              width={item.width ?? 473}
-              height={item.height ?? 1024}
-              sizes="90vw"
-              className="h-auto max-h-[min(72vh,52rem)] w-auto max-w-full object-contain"
-            />
-          ) : null}
+          {item ? <PreviewCapture key={item.src} item={item} /> : null}
           {canStep ? (
             <>
               <button
@@ -253,5 +245,35 @@ function CapturePreview({
         ) : null}
       </DialogContent>
     </Dialog>
+  );
+}
+
+function PreviewCapture({ item }: { item: GalleryItem }) {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="relative flex min-h-[min(42vh,22rem)] w-full items-center justify-center">
+      {loaded ? null : (
+        <BlueprintLoader
+          compact
+          label={site.a11y.loadingCapture}
+          className="pointer-events-none absolute inset-0 z-1"
+        />
+      )}
+      <Image
+        src={item.src}
+        alt={item.alt}
+        width={item.width ?? 473}
+        height={item.height ?? 1024}
+        sizes="90vw"
+        priority
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className={cn(
+          "h-auto max-h-[min(72vh,52rem)] w-auto max-w-full object-contain transition-opacity duration-base ease-out-premium motion-reduce:transition-none",
+          loaded ? "opacity-100" : "opacity-0",
+        )}
+      />
+    </div>
   );
 }
