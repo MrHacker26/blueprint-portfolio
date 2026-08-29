@@ -85,7 +85,7 @@ src/
     experience.ts            # stacked cards data
     skills.ts                # capability board data
     history.ts               # git-history section data
-    projects/                # rumblex.mdx, route-fix.mdx, refridz.mdx, government-dashboard.mdx, bvm.mdx, pkce-generator.mdx
+    projects/                # rumblex.mdx, framewiser.mdx, route-fix.mdx, refridz.mdx, government-dashboard.mdx, bvm.mdx, pkce-generator.mdx
   hooks/
   lib/
     cn.ts
@@ -101,6 +101,7 @@ public/
     government-dashboard/
     pkce-generator/
     route-fix/
+    framewiser/
 ```
 
 Homepage is one long page with section ids. Project case studies are separate routes.
@@ -218,6 +219,7 @@ If `prefers-reduced-motion: reduce`: no looping path animations, no parallax, in
 /projects/bvm
 /projects/pkce-generator
 /projects/route-fix
+/projects/framewiser
 /lab                       Hidden (not in nav, noindex)
 ```
 
@@ -272,6 +274,7 @@ Source: `src/content/projects/*.mdx` (frontmatter + body). v1 listing:
 | Slug | Name | One-liner | Case study must include |
 | --- | --- | --- | --- |
 | `rumblex` | RumbleX | Native iOS cloud gaming browser | Hero placeholder, architecture (iPhone → WKWebView → JS Bridge → Core Haptics), features, challenges, haptic bridge explanation, tradeoffs |
+| `framewiser` | Framewiser | A quiet photography coach. The camera is the product | Live camera, on-device Vision, one recommendation, silence, voice later. Hero from the site. Camera + review captures. `in-progress`. |
 | `bvm` | BVM | Bun version manager | CLI architecture, checksum, TTY vs CI, npm `bunvm`. Links in frontmatter. |
 | `refridz` | Refridz | Food expiry tracker | OCR pipeline, AI fallback, offline storage, reminder system, engineering decisions |
 | `government-dashboard` | Government Dashboard | Public-sector systems at scale | Problem, constraints, architecture, integrations, scale. **No confidential code, datasets, or screenshots of real PII.** |
@@ -660,6 +663,6 @@ Answered 18 Aug 2026. Do not re-ask.
 1. **Socials**: GitHub, LinkedIn, email stay `null` placeholders. Location is Dehradun, Uttarakhand, India.
 2. **Resume**: no download button. The site, GitHub, and LinkedIn are the surface.
 3. **Experience**: Prodios Labs, 2023–Present. Work copy stays generic public-sector. No confidential client or department names, no exact internal metrics.
-4. **Projects**: RumbleX, BVM, Refridz, Government Dashboard, RouteFix, PKCE Generator. No extras unless asked. RouteFix (`order: 98`) and PKCE (`order: 99`) stay at the end.
+4. **Projects**: Framewiser, RumbleX, BVM, Refridz, Government Dashboard, RouteFix, PKCE Generator. No extras unless asked. RouteFix (`order: 98`) and PKCE (`order: 99`) stay at the end.
 5. **Domain**: `site.url` is `https://blueprint-portfolio-alpha.vercel.app` until a custom canonical exists. No fake OG/canonical domain.
 6. **Architecture**: content-first. Identity/SEO in `site.ts`. Experience/skills/history in `content/`. Case studies in MDX. Components consume data; they do not store it.

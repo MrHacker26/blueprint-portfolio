@@ -1,0 +1,89 @@
+---
+slug: framewiser
+title: Framewiser
+tagline: A quiet photography coach. The camera is the product.
+year: "2026"
+status: in-progress
+role: Engineer
+stack:
+  - Swift
+  - Vision
+  - Camera
+  - iOS
+heroImage: /projects/framewiser/hero.png
+heroAlt: Framewiser. A considered coastal frame in Puglia, Italy.
+links:
+  - label: Site
+    href: https://www.framewise.pics/
+---
+
+## Overview
+
+Framewiser is a native iOS photography coach that sits on the live camera. It is not another camera with a drawer of sliders. It is not a chatbot wrapped around a viewfinder.
+
+The loop is short: camera ready, one useful recommendation, the user moves, then they take the photo. Speak like a photographer standing next to them. "Move slightly left." Not "Rule of thirds detected."
+
+Silence is part of the product. If nothing useful can be said, say nothing.
+
+## Problem
+
+Most camera apps add controls. Most AI photo tools add a score. Neither teaches you to see the frame before the shutter.
+
+The hard part is live: Vision has to observe the scene, a small reasoning step has to pick *one* note, and the overlay has to stay out of the way. Jargon, confidence percentages, and a modes picker all make the camera feel like a dashboard.
+
+## Architecture
+
+<Architecture steps="Camera | Vision | Reason | Overlay | Voice" />
+
+The live path stays on device. Frames go Camera → Vision observations → photography reasoning → UI, and optionally the same short line spoken out loud.
+
+Cloud AI is reserved for later critique and personalization. It must not sit on the live shutter path. If a future feature needs an upload, the user has to understand that. Privacy is a product constraint, not a settings page.
+
+Auto is the only mode until Auto actually works. The architecture can grow named modes (thirds, symmetry, leading lines). The picker waits.
+
+## Failure modes
+
+- Nothing useful to say → stay quiet. A weak hint is worse than none.
+- Multiple possible notes → pick one. Do not stack guidance.
+- Vision miss or interrupted session → fail silent. Do not invent a composition story.
+- Voice on → same sentence as the overlay, infrequent. Do not chatter.
+- Post-shot "why" is after capture, never during the find.
+
+## Tech stack
+
+- Native iOS camera preview, permission, and lifecycle
+- On-device Vision for observations (subject, horizon, space, light direction)
+- One live recommendation on the overlay, plus a small haptic on "Perfect."
+- Optional voice toggle. Same line, spoken.
+- StoreKit and Pro wait until the coaching loop is real
+
+## Tradeoffs
+
+A richer overlay would look smarter. It would also teach the user to watch the UI instead of the scene.
+
+Uploading frames for a better sentence would make the live path feel magical and late. On-device is the slower brain and the correct one while they are still framing.
+
+Free has to stay useful. Crippling the camera to sell Pro would be the wrong product.
+
+## Lessons
+
+Guidance fails when it sounds like a model. The sentence is the interface. If you cannot say it out loud next to someone with a camera, it does not ship.
+
+<Callout>
+  Site: [framewise.pics](https://www.framewise.pics/). The iPhone app is in progress.
+</Callout>
+
+<Gallery>
+  <Capture
+    src="/projects/framewiser/camera.png"
+    alt="Framewiser live camera. One note: move a little closer."
+    width={433}
+    height={932}
+  />
+  <Capture
+    src="/projects/framewiser/review.png"
+    alt="Framewiser after the shot. A short why, then saved to Photos."
+    width={434}
+    height={931}
+  />
+</Gallery>
