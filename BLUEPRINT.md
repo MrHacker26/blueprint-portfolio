@@ -274,7 +274,7 @@ Source: `src/content/projects/*.mdx` (frontmatter + body). v1 listing:
 | Slug | Name | One-liner | Case study must include |
 | --- | --- | --- | --- |
 | `rumblex` | RumbleX | Native iOS cloud gaming browser | Hero placeholder, architecture (iPhone → WKWebView → JS Bridge → Core Haptics), features, challenges, haptic bridge explanation, tradeoffs |
-| `framewiser` | Framewiser | A quiet photography coach. The camera is the product | Live camera, on-device Vision, one recommendation, silence, voice later. Hero from the site. Camera + review captures. `in-progress`. |
+| `framewiser` | Framewiser | A quiet photography coach. The camera is the product | Live camera, on-device Vision, one recommendation, silence, voice later. Hero from the site. Camera, look, and review captures. `in-progress`. |
 | `bvm` | BVM | Bun version manager | CLI architecture, checksum, TTY vs CI, npm `bunvm`. Links in frontmatter. |
 | `refridz` | Refridz | Food expiry tracker | OCR pipeline, AI fallback, offline storage, reminder system, engineering decisions |
 | `government-dashboard` | Government Dashboard | Public-sector systems at scale | Problem, constraints, architecture, integrations, scale. **No confidential code, datasets, or screenshots of real PII.** |
