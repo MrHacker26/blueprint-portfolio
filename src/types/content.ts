@@ -9,6 +9,7 @@ export type Experience = {
   role: string;
   start: string;
   end: string;
+  location: string;
   metrics: Metric[];
   stack: string[];
   summary: string;
@@ -17,7 +18,6 @@ export type Experience = {
 
 export type Skill = {
   name: string;
-  level: number;
   detail: string;
 };
 

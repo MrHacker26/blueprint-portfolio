@@ -1,41 +1,23 @@
 import type { Skill } from "@/types/content";
 
-export const MAX_SKILL_LEVEL = 10;
-
 export const skills: Skill[] = [
   {
     name: "TypeScript",
-    level: 10,
-    detail: "Default language for product work. Types as design, not ceremony.",
+    detail: "Primary language for production systems, APIs, and client work.",
   },
   {
-    name: "Node / APIs",
-    level: 9,
+    name: "Node.js",
     detail:
-      "HTTP boundaries, Postgres and Redis, job queues, and services that fail loud and recover cleanly.",
+      "Backend services for high-volume platforms, payment integrations, and distributed systems.",
   },
   {
-    name: "Next.js",
-    level: 8,
+    name: "NestJS",
     detail:
-      "App Router, server-first rendering, and static generation where the page can be a document.",
+      "Production APIs and service architecture for government platforms.",
   },
   {
-    name: "AI / RAG",
-    level: 8,
+    name: "React",
     detail:
-      "Retrieval pipelines and vector search. If the retrieve is junk, refuse. Do not invent an answer.",
-  },
-  {
-    name: "React Native",
-    level: 7,
-    detail:
-      "Native-feeling clients with a shared TypeScript core, including bridge work when the OS has to speak.",
-  },
-  {
-    name: "UI engineering",
-    level: 8,
-    detail:
-      "Spacing, hierarchy, and motion with a job. Interfaces that feel designed, not decorated.",
+      "Frontend for officer dashboards, citizen workflows, and full-stack data views.",
   },
 ];

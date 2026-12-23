@@ -1,15 +1,15 @@
 ---
 slug: refridz
 title: Refridz
-tagline: Food expiry tracker.
-year: "2025"
+tagline: Food expiry tracker with on-device OCR and offline storage.
+year: "2026"
 status: shipped
+order: 3
 role: Engineer
 stack:
-  - TypeScript
   - React Native
-  - OCR
-  - AI
+  - Expo
+  - ML Kit OCR
 heroImage: /projects/refridz/hero.png
 heroAlt: Refridz feature graphic. Track food expiry dates.
 links:
@@ -19,45 +19,31 @@ links:
 
 ## Overview
 
-Refridz is a small appliance for a boring problem: food that expires in the dark. Capture a label, store a date, get a reminder before the bin does.
+Refridz is a food expiry tracker featuring on-device OCR and offline storage.
 
 ## Problem
 
-People do not want a pantry CMS. They will not type every SKU. The capture path has to survive bad lighting, half-cut labels, and a phone that is offline in a basement kitchen.
+Food expires in the dark. The capture path has to survive bad lighting, half-cut labels, and a phone that is offline.
 
 ## Architecture
 
-<Architecture steps="Capture | OCR | Parse | AI fallback | Local store | Reminders" />
+<Architecture steps="Capture | OCR | Parse | Local store | Reminders" />
 
-OCR is the default. A model is the fallback when the parse is junk. The source of truth stays on device so the app still works when the network does not.
+OCR is on device. Inventory stays in local storage so the app still works when the network does not.
 
 ## Failure modes
 
-- OCR miss → try the AI fallback. If that is junk too, ask for a date instead of inventing one.
-- No network → inventory and reminders still run from local store. Sync is optional, never required for the core loop.
-- Ambiguous parse → do not write a wrong expiry. A missing date is safer than a confident lie.
-- Permission or camera failure → the rest of the inventory remains usable.
-
-Offline is not a feature flag. It is the kitchen.
+- OCR miss: ask for a date instead of inventing one.
+- No network: inventory and reminders still run from local store.
+- Ambiguous parse: do not write a wrong expiry. A missing date is safer than a confident lie.
+- Permission or camera failure: the rest of the inventory remains usable.
 
 ## Tech stack
 
-- React Native client
+- React Native
+- Expo
+- ML Kit OCR
 - On-device storage for inventory
-- OCR first (on-device), with a hosted fallback only when confidence is low
-- Reminder scheduling that does not depend on a live session
-
-## Challenges
-
-Labels lie. Dates are written in too many formats. OCR confidence is not the same as a correct expiry.
-
-The product has to fail in a way a person can finish the job with a thumb, not a support ticket.
-
-## Tradeoffs
-
-A fully local parse is cheaper and private. It fails on messy labels. A fully hosted parse is smarter and slower, and it fails in the cellar.
-
-The split (OCR, then AI only on miss) keeps the common case fast and the failure case honest.
 
 ## Lessons
 

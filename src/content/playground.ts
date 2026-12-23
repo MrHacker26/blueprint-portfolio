@@ -24,7 +24,7 @@ const ocr: OcrBench = {
     { id: "capture", label: "Capture" },
     { id: "ocr", label: "OCR" },
     { id: "parse", label: "Parse" },
-    { id: "fallback", label: "AI fallback" },
+    { id: "fallback", label: "Retry" },
     { id: "store", label: "Local store" },
   ],
   notes: {
@@ -36,7 +36,7 @@ const ocr: OcrBench = {
     parseNone: "No date in the read.",
     parseAmbiguous: "Two valid months. Will not guess.",
     fallbackSkip: "Skipped. The on-device read was enough.",
-    fallbackRun: "Fallback ran. It still has to parse, not invent.",
+    fallbackRun: "Retry ran. It still has to parse, not invent.",
     storeOk: "Wrote to local store.",
     storeRefuse: "Stopped. Ask the human.",
   },

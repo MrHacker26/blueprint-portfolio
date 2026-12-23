@@ -1,15 +1,14 @@
 ---
 slug: bvm
 title: BVM
-tagline: Bun version manager.
+tagline: CLI to install and switch between Bun versions, similar to nvm.
 year: "2025"
 status: shipped
+order: 1
 role: Engineer
 stack:
   - TypeScript
-  - Node
   - CLI
-  - Bun
 heroImage: /projects/bvm/hero.png
 heroAlt: bvm CLI help output in a terminal.
 links:
@@ -41,10 +40,10 @@ Interactive menus (Clack) are for a TTY. In CI, a version argument is required. 
 
 ## Failure modes
 
-- Checksum miss → do not extract. A wrong binary is worse than a failed install.
-- Unknown platform → say so. Windows is not supported yet.
-- No TTY and no version → error. Do not guess `latest` in a script.
-- Active version uninstall → warn, then confirm. PATH should not go quiet by accident.
+- Checksum miss: do not extract. A wrong binary is worse than a failed install.
+- Unknown platform: say so. Windows is not supported yet.
+- No TTY and no version: error. Do not guess `latest` in a script.
+- Active version uninstall: warn, then confirm. PATH should not go quiet by accident.
 
 ## Tech stack
 

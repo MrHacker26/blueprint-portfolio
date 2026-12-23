@@ -3,7 +3,7 @@ slug: framewiser
 title: Framewiser
 tagline: A quiet photography coach. The camera is the product.
 year: "2026"
-status: in-progress
+status: shipped
 role: Engineer
 stack:
   - Swift
@@ -15,6 +15,8 @@ heroAlt: Framewiser. A considered coastal frame in Puglia, Italy.
 links:
   - label: Site
     href: https://www.framewise.pics/
+  - label: App Store
+    href: https://apps.apple.com/app/framewiser/id6806751891
 ---
 
 ## Overview
@@ -39,7 +41,7 @@ The live path stays on device. Frames go Camera → Vision observations → phot
 
 Cloud AI is reserved for later critique and personalization. It must not sit on the live shutter path. If a future feature needs an upload, the user has to understand that. Privacy is a product constraint, not a settings page.
 
-Auto is the only mode until Auto actually works. The architecture can grow named modes (thirds, symmetry, leading lines). The picker waits.
+Auto and Thirds are free coaching modes. Pro adds Centered, Golden, and Minimal.
 
 ## Failure modes
 
@@ -55,7 +57,7 @@ Auto is the only mode until Auto actually works. The architecture can grow named
 - On-device Vision for observations (subject, horizon, space, light direction)
 - One live recommendation on the overlay, plus a small haptic on "Perfect."
 - Optional voice toggle. Same line, spoken.
-- StoreKit and Pro wait until the coaching loop is real
+- StoreKit for Framewiser Pro. Auto, Thirds, voice guidance, and the post-shot explanation stay free.
 
 ## Tradeoffs
 
@@ -70,7 +72,7 @@ Free has to stay useful. Crippling the camera to sell Pro would be the wrong pro
 Guidance fails when it sounds like a model. The sentence is the interface. If you cannot say it out loud next to someone with a camera, it does not ship.
 
 <Callout>
-  Site: [framewise.pics](https://www.framewise.pics/). The iPhone app is in progress.
+  Site: [framewise.pics](https://www.framewise.pics/). On iPhone: [Framewiser on the App Store](https://apps.apple.com/app/framewiser/id6806751891).
 </Callout>
 
 <Gallery>

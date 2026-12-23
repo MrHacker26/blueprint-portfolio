@@ -23,7 +23,7 @@ function iconForHref(href: string): ComponentType<IconProps> {
     if (host.includes("npmjs")) {
       return PackageIcon;
     }
-    if (host.includes("play.google")) {
+    if (host.includes("play.google") || host.includes("apps.apple.com")) {
       return SmartphoneIcon;
     }
   } catch {

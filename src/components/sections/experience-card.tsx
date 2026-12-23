@@ -23,12 +23,15 @@ export function ExperienceCard({ item }: ExperienceCardProps) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] tracking-[0.16em] text-text-faint uppercase">
-                {item.start}-{item.end}
+                {item.start} to {item.end}
               </p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                 {item.company}
               </h3>
               <p className="mt-1 text-sm text-text-muted">{item.role}</p>
+              <p className="mt-1 font-mono text-[11px] tracking-wide text-text-faint">
+                {item.location}
+              </p>
             </div>
             <ChevronDownIcon
               aria-hidden="true"

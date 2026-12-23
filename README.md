@@ -1,6 +1,6 @@
 # Blueprint Portfolio
 
-Personal site for Tarun Joshi, Senior Full Stack Engineer.
+Personal site for Tarun Joshi, Full Stack Engineer.
 
 Visual language: blueprint engineering. Dark navy, Geist, cyan signal. Case studies and live benches, not a template.
 

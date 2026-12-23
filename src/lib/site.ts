@@ -1,18 +1,18 @@
 export const site = {
   name: "Tarun Joshi",
-  role: "Senior Full Stack Engineer",
+  role: "Full Stack Engineer",
   location: "Dehradun, Uttarakhand, India",
   tagline:
-    "Building TypeScript systems, RAG pipelines, and production platforms under real constraints.",
+    "Full Stack Engineer building production systems with TypeScript, Node.js, NestJS, and React.",
   about:
-    "I design and ship full-stack TypeScript products: CLIs, public-sector platforms, React Native clients, and AI surfaces that fail closed. This site is a working notebook of architecture, tradeoffs, and craft. Not a template.",
+    "Full Stack Engineer with 3.5+ years of experience building and scaling production systems using TypeScript, Node.js and React. Experienced in backend architecture, payment integrations, distributed systems and high-volume platforms serving millions of users.",
   url: "https://blueprint-portfolio-alpha.vercel.app" as string | null,
   email: "tjocz26@gmail.com",
   socials: {
     github: "https://github.com/MrHacker26",
     linkedin: "https://linkedin.com/in/tarun-joshi26",
   },
-  statusPills: ["Shipping Products", "TypeScript", "Bun", "RAG"],
+  statusPills: ["TypeScript", "Node.js", "NestJS", "React"],
   cta: {
     viewProjects: "View Projects",
     tryBenches: "Try the benches",
@@ -24,7 +24,7 @@ export const site = {
     widthMark: "1440",
     heightMark: "900",
     origin: "0,0",
-    nodes: ["query", "retrieve", "verify", "refuse"],
+    nodes: ["TypeScript", "Node.js", "NestJS", "React"],
   },
   sections: [
     { id: "experience", label: "Experience", inNav: true },
@@ -50,9 +50,9 @@ export const site = {
     },
   },
   seo: {
-    title: "Tarun Joshi, Senior Full Stack Engineer",
+    title: "Tarun Joshi, Full Stack Engineer",
     description:
-      "Building TypeScript systems, RAG pipelines, and production platforms under real constraints.",
+      "Full Stack Engineer with 3.5+ years building production systems with TypeScript, Node.js, NestJS, and React.",
     ogImage: "/og.png",
   },
   a11y: {

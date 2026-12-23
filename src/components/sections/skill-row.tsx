@@ -2,9 +2,7 @@
 
 import { ChevronDownIcon } from "lucide-react";
 import { useId, useState } from "react";
-import { MAX_SKILL_LEVEL } from "@/content/skills";
 import { cn } from "@/lib/cn";
-import { site } from "@/lib/site";
 import type { Skill } from "@/types/content";
 
 type SkillRowProps = {
@@ -14,7 +12,6 @@ type SkillRowProps = {
 export function SkillRow({ skill }: SkillRowProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
-  const ticks = Array.from({ length: MAX_SKILL_LEVEL }, (_, index) => index);
 
   return (
     <div className="border-line border-b last:border-b-0">
@@ -24,25 +21,11 @@ export function SkillRow({ skill }: SkillRowProps) {
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
         className="w-full cursor-pointer rounded-[2px] py-4 text-left"
-        aria-label={`${skill.name}, ${site.a11y.skillLevel} ${skill.level} / ${MAX_SKILL_LEVEL}`}
+        aria-label={skill.name}
       >
         <div className="flex items-center gap-4">
-          <span className="w-32 shrink-0 text-sm font-medium text-foreground sm:w-40">
+          <span className="min-w-0 flex-1 text-sm font-medium text-foreground">
             {skill.name}
-          </span>
-          <div className="flex min-w-0 flex-1 gap-0.5" aria-hidden="true">
-            {ticks.map((tick) => (
-              <span
-                key={tick}
-                className={cn(
-                  "h-1.5 flex-1 rounded-[1px]",
-                  tick < skill.level ? "bg-signal" : "bg-line",
-                )}
-              />
-            ))}
-          </div>
-          <span className="hidden font-mono text-[11px] text-text-faint sm:inline">
-            {skill.level}/{MAX_SKILL_LEVEL}
           </span>
           <ChevronDownIcon
             aria-hidden="true"
